@@ -26,10 +26,10 @@ To make it easy to test and resilient during live demos, `core/memory.py` syncs 
 ---
 
 ## Key Features
-* **Memory vs. No-Memory Comparison (Tab 1):** Run the exact same sales question side-by-side. The stateless LLM gives generic advice, while DealMem AI recalls Call 1's $50,000 Q3 budget, Call 2's SOC 2 and Competitor X concerns, and recommends a proven 2-phase pilot tactic from a past win (*FinEdge Analytics*).
-* **Cross-Call Contradiction & Risk Detection (Tab 2):** Paste notes from a new call and let the agent check them against earlier memories. If a stakeholder contradicts an earlier budget or timeline commitment, it flags the risk (`LOW` / `MEDIUM` / `HIGH`) and saves the update.
-* **Hindsight Memory Explorer (Tab 3):** A live, transparent view of everything currently stored in both `account_novapay` and `playbook_global`.
-* **Fallback-Safe Groq Engine:** Runs on Groq with automatic model fallback and clean error handling so the UI doesn't break if a call times out.
+- **Memory vs. No-Memory Comparison (Tab 1):** Run the exact same sales question side-by-side. The stateless LLM gives generic advice, while DealMem AI recalls Call 1's $50,000 Q3 budget, Call 2's SOC 2 and Competitor X concerns, and recommends a proven 2-phase pilot tactic from a past win (*FinEdge Analytics*).
+- **Cross-Call Contradiction & Risk Detection (Tab 2):** Paste notes from a new call and let the agent check them against earlier memories. If a stakeholder contradicts an earlier budget or timeline commitment, it flags the risk (`LOW` / `MEDIUM` / `HIGH`) and saves the update.
+- **Hindsight Memory Explorer (Tab 3):** A live, transparent view of everything currently stored in both `account_novapay` and `playbook_global`.
+- **Fallback-Safe Groq Engine:** Runs on Groq with automatic model fallback and clean error handling so the UI doesn't break if a call times out.
 
 ---
 
