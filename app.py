@@ -1,112 +1,97 @@
 import streamlit as st
-from core.agent import run_stateless_llm, run_dealmem_agent, detect_contradictions
+from dotenv import load_dotenv
+load_dotenv(override=True)
+from core.agent import run_dealmem_agent, detect_contradictions
 from core.memory import store_memory, get_all_local_memories
 
 st.set_page_config(
-    page_title="DealMem AI | Hindsight Deal Intelligence",
-    page_icon="🧠",
+    page_title="DealMem AI | Autonomous Sales Agent",
+    page_icon="🤖",
     layout="wide",
 )
 
-st.title("🧠 DealMem AI — Self-Learning Deal Intelligence Agent")
-st.caption("Built for HackwithHyderabad 4.0 • Powered by Hindsight Memory & Groq")
+st.title("🤖 DealMem AI — Your Talking Sales Agent")
+st.caption("Powered by Hindsight Persistent Memory & Groq • HackwithHyderabad 4.0")
 
 DEAL_ID = "account_novapay"
 
-tab1, tab2, tab3 = st.tabs([
-    "⚡ Live Demo: Memory vs. No-Memory",
-    "📝 Log New Call & Detect Risk",
-    "🗂️ Hindsight Memory Explorer",
-])
+# Initialize chat history
+if "messages" not in st.session_state:
+    st.session_state.messages = [
+        {
+            "role": "assistant",
+            "content": (
+                "Hey! I'm **DealMem AI**, your sales agent for **NovaPay Systems ($50,000 ARR)**.\n\n"
+                "You can talk to me or type any task—like:\n"
+                "- *\"Brief me before Call 4\"*\n"
+                "- *\"Procurement asked for a 20% discount. How should I respond?\"*\n"
+                "- *\"Log this call: Vikram said Legal wants a 25% cut and Q2 rollout\"*\n"
+                "- *\"Draft a follow-up email to Rahul\"*"
+            ),
+        }
+    ]
 
-# ------------------------------------------------------------------
-# TAB 1: Side-by-Side Comparison (The 60-Second Judge Demo)
-# ------------------------------------------------------------------
-with tab1:
-    st.subheader("Active Deal: NovaPay Systems ($50,000 ARR)")
-    st.markdown(
-        "Compare a **standard stateless LLM** against **DealMem AI** powered by "
-        "Hindsight's **Account Memory** + **Playbook Memory**."
-    )
+# Sidebar: Quick Task Buttons + Memory Status
+with st.sidebar:
+    st.subheader("⚡ Quick Agent Tasks")
+    if st.button("📋 Brief me before Call 4", use_container_width=True):
+        st.session_state.pending_prompt = "Give me a crisp pre-call briefing for NovaPay Systems based on all past calls."
+    if st.button("🛡️ Handle 20% Discount Objection", use_container_width=True):
+        st.session_state.pending_prompt = "Procurement just asked for a 20% discount and hinted at a Q1 budget freeze. How should I respond?"
+    if st.button("🚨 Log Call & Detect Risk", use_container_width=True):
+        st.session_state.pending_prompt = "Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year."
+    if st.button("✉️ Draft Follow-Up Email", use_container_width=True):
+        st.session_state.pending_prompt = "Draft a short, firm follow-up email to Rahul Sharma proposing a 2-phase pilot to protect our Q3 timeline."
 
-    default_question = (
-        "The Procurement lead just asked for a 20% discount and hinted at a Q1 budget freeze. "
-        "How should I respond before Call 4?"
-    )
-    user_question = st.text_area("Ask your sales assistant:", value=default_question, height=80)
-
-    if st.button("Compare Responses", type="primary"):
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.markdown("### ❌ Without Hindsight (Stateless LLM)")
-            with st.spinner("Generating generic response..."):
-                stateless_ans = run_stateless_llm(user_question)
-            st.info(stateless_ans)
-
-        with col2:
-            st.markdown("### ✅ With DealMem AI (Hindsight Memory)")
-            with st.spinner("Recalling Account & Playbook memories..."):
-                result = run_dealmem_agent(DEAL_ID, user_question)
-            st.success(result["answer"])
-
-            with st.expander("View exact Hindsight memories recalled"):
-                st.markdown("**Account Memory (`account_novapay`):**")
-                for m in result["account_memories_used"]:
-                    st.write(f"- {m}")
-                st.markdown("**Playbook Memory (`playbook_global`):**")
-                for m in result["playbook_memories_used"]:
-                    st.write(f"- {m}")
-
-# ------------------------------------------------------------------
-# TAB 2: Log New Call & Contradiction Detection
-# ------------------------------------------------------------------
-with tab2:
-    st.subheader("Log a New Call & Watch DealMem AI Learn")
-    st.markdown(
-        "Paste notes from a new call or email. DealMem AI compares them against "
-        "previous Hindsight memories to flag cross-call contradictions, then saves the update."
-    )
-
-    stakeholder = st.text_input("Stakeholder Name & Role", value="Vikram Mehta (Procurement Lead)")
-    new_notes = st.text_area(
-        "New Call Notes",
-        value="Vikram said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
-        height=100,
-    )
-
-    if st.button("Save to Hindsight & Analyze Risk", type="primary"):
-        with st.spinner("Checking for cross-call contradictions..."):
-            analysis = detect_contradictions(DEAL_ID, f"{stakeholder}: {new_notes}")
-            store_status = store_memory(
-                DEAL_ID,
-                f"New Call Update ({stakeholder}): {new_notes}",
-                metadata={"stakeholder": stakeholder},
-            )
-
-        risk = analysis.get("risk_level", "MEDIUM")
-        if risk == "HIGH":
-            st.error(f"🚨 Risk Level: {risk} — Contradiction Detected!")
-        elif risk == "MEDIUM":
-            st.warning(f"⚠️ Risk Level: {risk}")
-        else:
-            st.success(f"✅ Risk Level: {risk}")
-
-        st.json(analysis)
-        st.caption(f"Memory save status: `{store_status['status']}`")
-
-# ------------------------------------------------------------------
-# TAB 3: Memory Explorer (Transparency for Judges)
-# ------------------------------------------------------------------
-with tab3:
-    st.subheader("Live Hindsight Memory Banks")
-    st.markdown("Inspect everything currently stored in **Account Memory** and **Playbook Memory**.")
-
-    all_memories = get_all_local_memories()
-    if not all_memories:
-        st.warning("No memories found yet. Run `python scripts/seed_hindsight.py` first.")
-    else:
+    st.divider()
+    with st.expander("🗂️ Hindsight Memory Banks"):
+        all_memories = get_all_local_memories()
         for bank_id, items in all_memories.items():
-            with st.expander(f"📦 Bank: `{bank_id}` ({len(items)} memories)", expanded=True):
-                for idx, item in enumerate(items, 1):
-                    st.markdown(f"**{idx}.** {item['content']}")
+            st.markdown(f"**`{bank_id}`** ({len(items)} items)")
+
+# Display chat history
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
+
+# Chat input (plus quick-button trigger)
+user_prompt = st.chat_input("Ask DealMem AI or give it a task...")
+
+if "pending_prompt" in st.session_state and st.session_state.pending_prompt:
+    user_prompt = st.session_state.pending_prompt
+    st.session_state.pending_prompt = None
+
+if user_prompt:
+    # Show user message
+    st.session_state.messages.append({"role": "user", "content": user_prompt})
+    with st.chat_message("user"):
+        st.markdown(user_prompt)
+
+    # Agent decides which task to run based on intent
+    with st.chat_message("assistant"):
+        lower_p = user_prompt.lower()
+
+        if any(word in lower_p for word in ["log this", "log call", "new call", "save this"]):
+            with st.spinner("Analyzing for cross-call contradictions & saving to Hindsight..."):
+                analysis = detect_contradictions(DEAL_ID, user_prompt)
+                store_memory(DEAL_ID, f"Logged via Agent: {user_prompt}", metadata={"source": "chat_agent"})
+                risk = analysis.get("risk_level", "MEDIUM")
+                reply = (
+                    f"**✅ Call logged to Hindsight (`{DEAL_ID}`)!**\n\n"
+                    f"**Risk Level:** `{risk}`\n\n"
+                    f"```json\n{analysis}\n```"
+                )
+        else:
+            with st.spinner("Recalling Account & Playbook memories from Hindsight..."):
+                result = run_dealmem_agent(DEAL_ID, user_prompt)
+                reply = result["answer"]
+                with st.expander("View Hindsight memories recalled"):
+                    st.markdown("**Account Memory (`account_novapay`):**")
+                    for m in result["account_memories_used"]:
+                        st.write(f"- {m}")
+                    st.markdown("**Playbook Memory (`playbook_global`):**")
+                    for m in result["playbook_memories_used"]:
+                        st.write(f"- {m}")
+
+        st.markdown(reply)
+        st.session_state.messages.append({"role": "assistant", "content": reply})
