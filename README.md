@@ -55,3 +55,42 @@ dealmem-ai/
 │   └── prompts.py        # System prompts for each mode
 └── scripts/
     └── seed_hindsight.py # Seeds Account and Playbook memory banks
+
+Run It Locally
+1. Clone the repository
+Bash
+git clone [https://github.com/chethan871/dealmem-ai.git](https://github.com/chethan871/dealmem-ai.git)
+cd dealmem-ai
+2. Set up a virtual environment
+Bash
+python -m venv venv
+
+# Windows (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Mac / Linux
+source venv/bin/activate
+3. Install dependencies
+Bash
+pip install -r requirements.txt
+4. Add your API keys
+Create a .env file in the root folder:
+
+Code snippet
+GROQ_API_KEY=your_groq_api_key_here
+HINDSIGHT_API_KEY=your_hindsight_api_key_here
+HINDSIGHT_BASE_URL=[https://api.hindsight.vectorize.io](https://api.hindsight.vectorize.io)
+5. Seed the memory banks and launch the app
+Bash
+python scripts/seed_hindsight.py
+streamlit run app.py
+Then open http://localhost:8501 in your browser.
+
+Tech Stack
+Memory: Hindsight Cloud
+
+LLM: Groq
+
+UI: Streamlit
+
+Backend: Python, Requests, Pydantic, Python-Dotenv
