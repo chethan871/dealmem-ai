@@ -1,0 +1,56 @@
+{
+  "playbook_memories": [
+    {
+      "deal_name": "FinEdge Analytics",
+      "arr": "$48,000",
+      "outcome": "WON",
+      "objection": "Budget freeze / price too high",
+      "competitor": "None",
+      "tactic_used": "Offered a 2-phase rollout: $12k pilot for 1 engineering team in Q3, auto-converting to full $48k annual contract in Q1 once ROI is proven.",
+      "lesson": "When a buyer objects on budget or timeline freeze, avoid flat discounts. A 2-phase pilot converts 75% better and preserves ACV."
+    },
+    {
+      "deal_name": "HealthPulse Labs",
+      "arr": "$62,000",
+      "outcome": "WON",
+      "objection": "Security concerns and evaluating Competitor X",
+      "competitor": "Competitor X",
+      "tactic_used": "Shared SOC 2 Type II report proactively and offered a dedicated 14-day migration engineer. Highlighted Competitor X's hidden onboarding fees.",
+      "lesson": "Against Competitor X, lead with SOC 2 compliance and zero-friction migration rather than feature checklists."
+    },
+    {
+      "deal_name": "RetailGrid Corp",
+      "arr": "$35,000",
+      "outcome": "LOST",
+      "objection": "Asked for a 20% discount due to budget pressure",
+      "competitor": "Competitor Y",
+      "tactic_used": "Sales rep immediately offered a flat 15% discount without tying it to business value or phased scope.",
+      "lesson": "Flat discounts destroy perceived value and fail to unlock executive sign-off. Never drop price before isolating the real blocker."
+    }
+  ],
+  "active_deal": {
+    "deal_id": "account_novapay",
+    "company": "NovaPay Systems",
+    "arr": "$50,000",
+    "calls": [
+      {
+        "call_number": 1,
+        "date": "2026-11-12",
+        "stakeholder": "Rahul Sharma (VP of Engineering)",
+        "summary": "Rahul loved the API speed. Stated clearly that they need production deployment in Q3 and already have a $50,000 budget approved under Engineering."
+      },
+      {
+        "call_number": 2,
+        "date": "2026-11-28",
+        "stakeholder": "Priya Nair (Head of Security)",
+        "summary": "Priya raised concerns about SOC 2 Type II compliance and mentioned they are actively evaluating Competitor X as a backup option."
+      },
+      {
+        "call_number": 3,
+        "date": "2026-12-10",
+        "stakeholder": "Vikram Mehta (Procurement Lead)",
+        "summary": "Vikram hinted at a possible Q1 budget freeze, claimed Engineering hasn't finalized Q3 priorities, and demanded a 20% discount to sign."
+      }
+    ]
+  }
+}
