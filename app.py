@@ -1,6 +1,9 @@
 import streamlit as st
+from pathlib import Path
 from dotenv import load_dotenv
-load_dotenv(override=True)
+
+load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
+
 from core.agent import run_dealmem_agent, detect_contradictions
 from core.memory import store_memory, get_all_local_memories
 

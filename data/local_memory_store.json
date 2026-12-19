@@ -20,6 +20,27 @@
         "outcome": "LOST",
         "deal": "RetailGrid Corp"
       }
+    },
+    {
+      "content": "[WON] FinEdge Analytics ($48,000) | Objection: Budget freeze / price too high | Competitor: None | Tactic Used: Offered a 2-phase rollout: $12k pilot for 1 engineering team in Q3, auto-converting to full $48k annual contract in Q1 once ROI is proven. | Lesson: When a buyer objects on budget or timeline freeze, avoid flat discounts. A 2-phase pilot converts 75% better and preserves ACV.",
+      "metadata": {
+        "outcome": "WON",
+        "deal": "FinEdge Analytics"
+      }
+    },
+    {
+      "content": "[WON] HealthPulse Labs ($62,000) | Objection: Security concerns and evaluating Competitor X | Competitor: Competitor X | Tactic Used: Shared SOC 2 Type II report proactively and offered a dedicated 14-day migration engineer. Highlighted Competitor X's hidden onboarding fees. | Lesson: Against Competitor X, lead with SOC 2 compliance and zero-friction migration rather than feature checklists.",
+      "metadata": {
+        "outcome": "WON",
+        "deal": "HealthPulse Labs"
+      }
+    },
+    {
+      "content": "[LOST] RetailGrid Corp ($35,000) | Objection: Asked for a 20% discount due to budget pressure | Competitor: Competitor Y | Tactic Used: Sales rep immediately offered a flat 15% discount without tying it to business value or phased scope. | Lesson: Flat discounts destroy perceived value and fail to unlock executive sign-off. Never drop price before isolating the real blocker.",
+      "metadata": {
+        "outcome": "LOST",
+        "deal": "RetailGrid Corp"
+      }
     }
   ],
   "account_novapay": [
@@ -60,6 +81,75 @@
       "content": "New Call Update (Vikram Mehta (Procurement Lead)): Vikram said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
       "metadata": {
         "stakeholder": "Vikram Mehta (Procurement Lead)"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log Call & Detect Risk",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
+      }
+    },
+    {
+      "content": "Call 1 (2026-11-12) with Rahul Sharma (VP of Engineering): Rahul loved the API speed. Stated clearly that they need production deployment in Q3 and already have a $50,000 budget approved under Engineering.",
+      "metadata": {
+        "call_number": 1,
+        "stakeholder": "Rahul Sharma (VP of Engineering)"
+      }
+    },
+    {
+      "content": "Call 2 (2026-11-28) with Priya Nair (Head of Security): Priya raised concerns about SOC 2 Type II compliance and mentioned they are actively evaluating Competitor X as a backup option.",
+      "metadata": {
+        "call_number": 2,
+        "stakeholder": "Priya Nair (Head of Security)"
+      }
+    },
+    {
+      "content": "Call 3 (2026-12-10) with Vikram Mehta (Procurement Lead): Vikram hinted at a possible Q1 budget freeze, claimed Engineering hasn't finalized Q3 priorities, and demanded a 20% discount to sign.",
+      "metadata": {
+        "call_number": 3,
+        "stakeholder": "Vikram Mehta (Procurement Lead)"
+      }
+    },
+    {
+      "content": "Logged via Agent: Log this call: Vikram Mehta (Procurement) said Legal won't sign unless we cut the price by 25% and push deployment to Q2 next year.",
+      "metadata": {
+        "source": "chat_agent"
       }
     }
   ]
